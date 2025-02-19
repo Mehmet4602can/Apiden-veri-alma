@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+<style>
+    body {
+        background: #5a5a5a; /* Koyu gri tonları */
+        background: linear-gradient(135deg, #5c5c5c, #525252); /* Arka planda geçişli gri tonları */
+        color: white; /* Yazı rengini beyaz yapıyoruz */
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .text-center {
+        padding: 50px 0;
+        background-color: #34495e; /* Alt kısımda daha koyu gri */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Arka planda gölge efekti */
+    }
+
+    .button-container {
+        margin-top: 40px;
+    }
+
+    .btn-custom {
+        background-color: #2c2c2c;
+        color: white;
+        font-size: 1.1rem;
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-custom:hover {
+        background-color: #343434;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-custom:focus {
+        outline: none;
+    }
+</style>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="text-center" style="padding: 50px 0; background: #3e3e3e; color: white; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
+    <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Burada oyun ve yazılımın geleceğiyle tanışacak, Sucuk Studio'nun yaratıcı dünyasına adım atacaksınız. Geleceği biz yazıyoruz!</p>
+
+    <div style="margin-top: 30px;">
+        <p><strong>Biraz Eğlence:</strong> <strong>Sucuk Studio</strong>, oyuncuların gerçek dünyayı unuturken oyun dünyasına daldıkları deneyimler yaratıyor. Evet, bu gerçekten mümkün!</p>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 1.2rem; font-style: italic;">
+        <p>"Yenilik, hayal gücüyle başlar. Biz hayalleri gerçeğe dönüştürüyoruz."</p>
+    </div>
+
+    <div class="button-container" style="margin-top: 40px;">
+        <a href="IncomingData" class="btn-custom">Posts Verileri</a>
+        <a href="IncomingDataComments" class="btn-custom">Comments Verileri</a>
+        <a href="#" class="btn-custom">Oyunlarımıza Göz At</a>
+        <a href="#" class="btn-custom">Ekip Üyelerimiz</a>
+        <a href="#" class="btn-custom">Bize Ulaşın</a>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+﻿
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    .btn-custom {
+        background: linear-gradient(135deg, #3a3a3a, #3c3c3c);
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        padding: 10px 20px;
+        transition: 0.3s;
+        border: none;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        margin-bottom: 10px;
+    }
+
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #6c6c6c, #4a4a4a);
+            color: white;
+            transform: scale(1.05);
+        }
+</style>
+
+<h1>Gelen veriler</h1>
+<a class="btn btn-custom" href="IncomingDataComments/FetchAndSaveData">Verileri Al</a>
+<div id="incomingDataList">
+
+    <!-- API'den gelen veriler buraya eklenecek -->
+</div>
+
+<script src="~/js/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $.ajax({
+            url: '/IncomingDataComments/GetIncomingData',  // API endpoint
+            type: 'GET',
+            success: function(data) {
+                var html = '';
+                data.forEach(function(item) {
+                    html += `
+                        <div style="border: 1px solid black; padding: 10px; margin-bottom: 10px;">
+                            <p>posta Id = ${item.postId}</p>
+                            <h3>${item.name}</h3>
+                            <p>${item.email}</p>
+                            <p><strong>Mesaj = </strong> ${item.body}</p>
+                        </div>
+                    `;
+                });
+                $('#incomingDataList').html(html);  // Verileri sayfaya ekle
+            },
+            error: function(xhr, status, error) {
+                $('#incomingDataList').html('<p>Veri alınırken bir hata oluştu.</p>');
+            }
+        });
+    });
+</script>
